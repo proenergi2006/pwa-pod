@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "fl",
+  "label": "HINO FL/FM/FG (16/10 kl)",
+  "body": [
+   {
+    "title": "Depan Kanan",
+    "items": [
+     {
+      "label": "Kondisi Ban No.1 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b1.1"
+     },
+     {
+      "label": "Kondisi Spion",
+      "aksi": "Periksa",
+      "code": "b1.2"
+     },
+     {
+      "label": "Kondisi Dust Indicator Filter Udara",
+      "aksi": "Periksa",
+      "code": "b1.3"
+     }
+    ],
+    "no": 1
+   },
+   {
+    "title": "Depan Kendaraaan",
+    "items": [
+     {
+      "label": "Kondisi Kaca (keretakan & kotoran)",
+      "aksi": "Periksa",
+      "code": "b2.1"
+     },
+     {
+      "label": "Kondisi Karet Wiper",
+      "aksi": "Periksa",
+      "code": "b2.2"
+     },
+     {
+      "label": "Jumlah Minyak Rem (buka kap kabin depan)",
+      "aksi": "Periksa",
+      "code": "b2.3"
+     },
+     {
+      "label": "Jumlah Minyak Kopling",
+      "aksi": "Periksa",
+      "code": "b2.4"
+     },
+     {
+      "label": "Jumlah Air Radiator",
+      "aksi": "Periksa",
+      "code": "b2.5"
+     },
+     {
+      "label": "Jumlah Air Pembersih Kaca / Wiper",
+      "aksi": "Periksa",
+      "code": "b2.6"
+     },
+     {
+      "label": "Tidak ada Kebocoran Oli Engine/Transimisi & Air Radiator",
+      "aksi": "Periksa",
+      "code": "b2.7"
+     },
+     {
+      "label": "Kondisi Sambungan Knalpot",
+      "aksi": "Periksa",
+      "code": "b2.8"
+     }
+    ],
+    "no": 2
+   },
+   {
+    "title": "Depan Kiri",
+    "items": [
+     {
+      "label": "Kondisi Ban No.2 ( tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b3.1"
+     },
+     {
+      "label": "Kondisi Spion",
+      "aksi": "Periksa",
+      "code": "b3.2"
+     },
+     {
+      "label": "Jumlah Oli Mesin",
+      "aksi": "Periksa",
+      "code": "b3.3"
+     },
+     {
+      "label": "Jumlah Oli Power Steering",
+      "aksi": "Periksa",
+      "code": "b3.4"
+     },
+     {
+      "label": "Buang Endapan Fuel Filter Bawah/ Strainer",
+      "aksi": "Periksa",
+      "code": "b3.5"
+     },
+     {
+      "label": "Kondisi baut Kopel PTO",
+      "aksi": "Periksa",
+      "code": "b3.6"
+     },
+     {
+      "label": "Fungsi Handrail",
+      "aksi": "Di Tes",
+      "code": "b3.7"
+     },
+     {
+      "label": "Tidak ada kebocoran angin pada Interlock",
+      "aksi": "Di Tes",
+      "code": "b3.8"
+     }
+    ],
+    "no": 3
+   },
+   {
+    "title": "Belakang Kiri",
+    "items": [
+     {
+      "label": "Kondisi Ban No. 3,4,7 & 8 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b4.1"
+     },
+     {
+      "label": "Tidak Ada Kebocoran Oli Gardan",
+      "aksi": "Periksa",
+      "code": "b4.2"
+     }
+    ],
+    "no": 4
+   },
+   {
+    "title": "Belakang Kendaraan",
+    "items": [
+     {
+      "label": "Kondisi Ban Cadangan/ No.11 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b5.1"
+     }
+    ],
+    "no": 5
+   },
+   {
+    "title": "Belakang Kanan",
+    "items": [
+     {
+      "label": "Kondisi Ban No. 5,6,9 & 10 (cek : tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b6.1"
+     }
+    ],
+    "no": 6
+   },
+   {
+    "title": "Samping Kanan Tengah",
+    "items": [
+     {
+      "label": "Kondisi Battery (jumlah air & kekencangan terminal)",
+      "aksi": "Periksa",
+      "code": "b7.1"
+     },
+     {
+      "label": "Buang air pada tangki udara",
+      "aksi": "Drain",
+      "code": "b7.2"
+     },
+     {
+      "label": "Buang air pada air dryer",
+      "aksi": "Drain",
+      "code": "b7.3"
+     }
+    ],
+    "no": 7
+   },
+   {
+    "title": "Kabin",
+    "items": [
+     {
+      "label": "Speeling Pedal Rem & Kopling",
+      "aksi": "Di Tes",
+      "code": "b8.1"
+     },
+     {
+      "label": "Fungsi Rem Parkir",
+      "aksi": "Di Tes",
+      "code": "b8.2"
+     },
+     {
+      "label": "Speeling Kemudi",
+      "aksi": "Di Tes",
+      "code": "b8.3"
+     },
+     {
+      "label": "Fungsi Sabuk Pengaman",
+      "aksi": "Di Tes",
+      "code": "b8.4"
+     },
+     {
+      "label": "Posisi Kaca Spion",
+      "aksi": "Periksa",
+      "code": "b8.5"
+     },
+     {
+      "label": "Fungsi Lampu Indikator (Panel Dashboard)",
+      "aksi": "Periksa",
+      "code": "b8.6"
+     },
+     {
+      "label": "Fungsi Klakson",
+      "aksi": "Di Tes",
+      "code": "b8.7"
+     },
+     {
+      "label": "Fungsi Wiper",
+      "aksi": "Di Tes",
+      "code": "b8.8"
+     },
+     {
+      "label": "Fungsi & Kondisi Lampu-lampu",
+      "aksi": "Di Tes",
+      "sub": [
+       {
+        "label": "Kamera Mundur",
+        "aksi": "Di Tes",
+        "code": "b8.9a"
+       },
+       {
+        "label": "Lampu Kota",
+        "aksi": "Di Tes",
+        "code": "b8.9b"
+       },
+       {
+        "label": "Lampu Depan dekat",
+        "aksi": "Di Tes",
+        "code": "b8.9c"
+       },
+       {
+        "label": "Lampu Depan jauh",
+        "aksi": "Di Tes",
+        "code": "b8.9d"
+       },
+       {
+        "label": "Lampu Hazard",
+        "aksi": "Di Tes",
+        "code": "b8.9e"
+       },
+       {
+        "label": "Lampu Sign",
+        "aksi": "Di Tes",
+        "code": "b8.9f"
+       },
+       {
+        "label": "Lampu Rotary",
+        "aksi": "Di Tes",
+        "code": "b8.9g"
+       },
+       {
+        "label": "Lampu Rem",
+        "aksi": "Di Tes",
+        "code": "b8.9h"
+       },
+       {
+        "label": "Lampu Parkir",
+        "aksi": "Di Tes",
+        "code": "b8.9i"
+       },
+       {
+        "label": "Lampu Tangki",
+        "aksi": "Di Tes",
+        "code": "b8.9j"
+       }
+      ],
+      "code": "b8.9"
+     },
+     {
+      "label": "Kondisi Start Kendaraan",
+      "aksi": "Di Tes",
+      "code": "b8.10"
+     },
+     {
+      "label": "Fungsi Air Conditioner (AC)",
+      "aksi": "Di Tes",
+      "code": "b8.11"
+     }
+    ],
+    "no": 8
+   }
+  ],
+  "kelengkapan": [
+   {
+    "title": "Legalitas",
+    "items": [
+     {
+      "label": "SIM BII Umum",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.1"
+     },
+     {
+      "label": "STNK",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.2"
+     },
+     {
+      "label": "KIR",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.3"
+     },
+     {
+      "label": "Tera tangki",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.4"
+     },
+     {
+      "label": "B3",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.5"
+     }
+    ],
+    "no": 9
+   },
+   {
+    "title": "Peralatan",
+    "items": [
+     {
+      "label": "Apar 9 Kg",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.1"
+     },
+     {
+      "label": "Apar 3 Kg",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.2"
+     },
+     {
+      "label": "Ganjal Ban",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.3"
+     },
+     {
+      "label": "Safety Cone",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.4"
+     },
+     {
+      "label": "Dipstick 2m",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.5"
+     },
+     {
+      "label": "Pasta minyak",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.6"
+     },
+     {
+      "label": "Pasta air",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.7"
+     },
+     {
+      "label": "Ember logam",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.8"
+     },
+     {
+      "label": "Flame Trap",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.9"
+     },
+     {
+      "label": "Oil Spiil kit",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.10"
+     },
+     {
+      "label": "Pompa Alkon",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k2.11"
+     },
+     {
+      "label": "Flowmeter",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k2.12"
+     }
+    ],
+    "no": 10
+   },
+   {
+    "title": "Selang",
+    "items": [
+     {
+      "label": "Selang 2 Meter ( F - F )",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k3.1"
+     },
+     {
+      "label": "Selang 3 Meter ( F - M )",
+      "std": "4 buah",
+      "opsional": false,
+      "code": "k3.2"
+     },
+     {
+      "label": "Selang Selonsong (F-N/a)",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k3.3"
+     },
+     {
+      "label": "Selang Panjang",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k3.4"
+     }
+    ],
+    "no": 11
+   },
+   {
+    "title": "Camlock",
+    "items": [
+     {
+      "label": "Gravity Coupler 4 to 3",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k4.1"
+     },
+     {
+      "label": "Reducer 3 to 2",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k4.2"
+     },
+     {
+      "label": "Tipe C",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k4.3"
+     }
+    ],
+    "no": 12
+   },
+   {
+    "title": "Alat Pelindung Diri",
+    "items": [
+     {
+      "label": "Safety Helmet",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.1"
+     },
+     {
+      "label": "Safety Shoes",
+      "std": "1 Set",
+      "opsional": false,
+      "code": "k5.2"
+     },
+     {
+      "label": "Kacamata",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.3"
+     },
+     {
+      "label": "Sarung Tangan",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.4"
+     },
+     {
+      "label": "Masker",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.5"
+     }
+    ],
+    "no": 13
+   }
+  ],
+  "identifikasi": [
+   "Pastikan tidak ada indikasi kebocoran pada Tangki",
+   "Saat Engine On/idle, pastikan Indikator Temperatur di zona Hijau/aman",
+   "Sebelum berangkat pastikan tidak ada abnormality pada kendaraan"
+  ]
+ },
+ {
+  "id": "dutro",
+  "label": "HINO DUTRO (8 / 5 kl)",
+  "body": [
+   {
+    "title": "Depan Kanan",
+    "items": [
+     {
+      "label": "Kondisi Ban No.1 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b1.1"
+     },
+     {
+      "label": "Kondisi Spion",
+      "aksi": "Periksa",
+      "code": "b1.2"
+     },
+     {
+      "label": "Jumlah Air Radiator",
+      "aksi": "Periksa",
+      "code": "b1.3"
+     },
+     {
+      "label": "Jumlah Minyak Rem (Buka Pintu)",
+      "aksi": "Periksa",
+      "code": "b1.4"
+     }
+    ],
+    "no": 1
+   },
+   {
+    "title": "Depan Kendaraaan",
+    "items": [
+     {
+      "label": "Kondisi Kaca (keretakan & kotoran)",
+      "aksi": "Periksa",
+      "code": "b2.1"
+     },
+     {
+      "label": "Kondisi Karet Wiper",
+      "aksi": "Periksa",
+      "code": "b2.2"
+     },
+     {
+      "label": "Tidak ada Kebocoran Oli Engine/Transimisi & Air Radiator",
+      "aksi": "Periksa",
+      "code": "b2.3"
+     },
+     {
+      "label": "Kondisi Sambungan Knalpot",
+      "aksi": "Periksa",
+      "code": "b2.4"
+     }
+    ],
+    "no": 2
+   },
+   {
+    "title": "Depan Kiri",
+    "items": [
+     {
+      "label": "Kondisi Ban No.2 ( tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b3.1"
+     },
+     {
+      "label": "Kondisi Spion",
+      "aksi": "Periksa",
+      "code": "b3.2"
+     },
+     {
+      "label": "Jumlah Air Pembersih Kaca (Buka Pintu)",
+      "aksi": "Periksa",
+      "code": "b3.3"
+     },
+     {
+      "label": "Jumlah Oli Mesin",
+      "aksi": "Periksa",
+      "code": "b3.4"
+     },
+     {
+      "label": "Buang Endapan Fuel Filter Bawah/ Strainer",
+      "aksi": "Periksa",
+      "code": "b3.5"
+     },
+     {
+      "label": "Kondisi baut Kopel PTO",
+      "aksi": "Periksa",
+      "code": "b3.6"
+     },
+     {
+      "label": "Fungsi Handrail",
+      "aksi": "Di Tes",
+      "code": "b3.7"
+     },
+     {
+      "label": "Tidak ada kebocoran angin pada Interlock",
+      "aksi": "Di Tes",
+      "code": "b3.8"
+     }
+    ],
+    "no": 3
+   },
+   {
+    "title": "Belakang Kiri",
+    "items": [
+     {
+      "label": "Kondisi Ban No. 3 & 4 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b4.1"
+     },
+     {
+      "label": "Kebocoran Oli Gardan",
+      "aksi": "Periksa",
+      "code": "b4.2"
+     },
+     {
+      "label": "Kondisi Mounting Body",
+      "aksi": "Periksa",
+      "code": "b4.3"
+     }
+    ],
+    "no": 4
+   },
+   {
+    "title": "Belakang Kendaraan",
+    "items": [
+     {
+      "label": "Kondisi Ban Cadangan/ No.7 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b5.1"
+     }
+    ],
+    "no": 5
+   },
+   {
+    "title": "Belakang Kanan",
+    "items": [
+     {
+      "label": "Kondisi Ban No. 5 & 6 (cek : tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b6.1"
+     },
+     {
+      "label": "Buang air pada tangki udara",
+      "aksi": "Drain",
+      "code": "b6.2"
+     },
+     {
+      "label": "Kondisi Battery (jumlah air & kekencangan terminal)",
+      "aksi": "Periksa",
+      "code": "b6.3"
+     }
+    ],
+    "no": 6
+   },
+   {
+    "title": "Kabin",
+    "items": [
+     {
+      "label": "Speeling Pedal Rem & Kopling",
+      "aksi": "Di Tes",
+      "code": "b7.1"
+     },
+     {
+      "label": "Fungsi Rem Parkir",
+      "aksi": "Di Tes",
+      "code": "b7.2"
+     },
+     {
+      "label": "Speeling Kemudi",
+      "aksi": "Di Tes",
+      "code": "b7.3"
+     },
+     {
+      "label": "Fungsi Sabuk Pengaman",
+      "aksi": "Di Tes",
+      "code": "b7.4"
+     },
+     {
+      "label": "Posisi Kaca Spion",
+      "aksi": "Periksa",
+      "code": "b7.5"
+     },
+     {
+      "label": "Fungsi Lampu Indikator (Panel Dashboard)",
+      "aksi": "Periksa",
+      "code": "b7.6"
+     },
+     {
+      "label": "Fungsi Klakson",
+      "aksi": "Di Tes",
+      "code": "b7.7"
+     },
+     {
+      "label": "Fungsi Wiper",
+      "aksi": "Di Tes",
+      "code": "b7.8"
+     },
+     {
+      "label": "Fungsi & Kondisi Lampu-lampu",
+      "aksi": "Di Tes",
+      "sub": [
+       {
+        "label": "Lampu Kota",
+        "aksi": "Di Tes",
+        "code": "b7.9a"
+       },
+       {
+        "label": "Lampu Depan dekat",
+        "aksi": "Di Tes",
+        "code": "b7.9b"
+       },
+       {
+        "label": "Lampu Depan jauh",
+        "aksi": "Di Tes",
+        "code": "b7.9c"
+       },
+       {
+        "label": "Lampu Hazard",
+        "aksi": "Di Tes",
+        "code": "b7.9d"
+       },
+       {
+        "label": "Lampu Sign",
+        "aksi": "Di Tes",
+        "code": "b7.9e"
+       },
+       {
+        "label": "Lampu Rotary",
+        "aksi": "Di Tes",
+        "code": "b7.9f"
+       },
+       {
+        "label": "Lampu Rem",
+        "aksi": "Di Tes",
+        "code": "b7.9g"
+       },
+       {
+        "label": "Lampu Parkir",
+        "aksi": "Di Tes",
+        "code": "b7.9h"
+       },
+       {
+        "label": "Kamera Mundur",
+        "aksi": "Di Tes",
+        "code": "b7.9i"
+       },
+       {
+        "label": "Lampu Tangki",
+        "aksi": "Di Tes",
+        "code": "b7.9j"
+       }
+      ],
+      "code": "b7.9"
+     },
+     {
+      "label": "Kondisi Start Kendaraan",
+      "aksi": "Di Tes",
+      "code": "b7.10"
+     },
+     {
+      "label": "Fungsi Air Conditioner (AC)",
+      "aksi": "Di Tes",
+      "code": "b7.11"
+     }
+    ],
+    "no": 7
+   }
+  ],
+  "kelengkapan": [
+   {
+    "title": "Legalitas",
+    "items": [
+     {
+      "label": "SIM BII Umum",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.1"
+     },
+     {
+      "label": "STNK",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.2"
+     },
+     {
+      "label": "KIR",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.3"
+     },
+     {
+      "label": "Tera tangki",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.4"
+     },
+     {
+      "label": "B3",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.5"
+     }
+    ],
+    "no": 8
+   },
+   {
+    "title": "Peralatan",
+    "items": [
+     {
+      "label": "Apar 9 Kg",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.1"
+     },
+     {
+      "label": "Apar 3 Kg",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.2"
+     },
+     {
+      "label": "Ganjal Ban",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.3"
+     },
+     {
+      "label": "Safety Cone",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.4"
+     },
+     {
+      "label": "Dipstick 2m",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.5"
+     },
+     {
+      "label": "Pasta minyak",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.6"
+     },
+     {
+      "label": "Pasta air",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.7"
+     },
+     {
+      "label": "Ember logam",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.8"
+     },
+     {
+      "label": "Flame Trap",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.9"
+     },
+     {
+      "label": "Oil Spiil kit",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.10"
+     },
+     {
+      "label": "Pompa Alkon",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k2.11"
+     },
+     {
+      "label": "Flowmeter",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k2.12"
+     }
+    ],
+    "no": 9
+   },
+   {
+    "title": "Selang",
+    "items": [
+     {
+      "label": "Selang 2 Meter ( F - F )",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k3.1"
+     },
+     {
+      "label": "Selang 3 Meter ( F - M )",
+      "std": "4 buah",
+      "opsional": false,
+      "code": "k3.2"
+     },
+     {
+      "label": "Selang Selonsong (F-N/a)",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k3.3"
+     },
+     {
+      "label": "Selang Panjang",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k3.4"
+     }
+    ],
+    "no": 10
+   },
+   {
+    "title": "Camlock",
+    "items": [
+     {
+      "label": "Gravity Coupler 4 to 3",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k4.1"
+     },
+     {
+      "label": "Reducer 3 to 2",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k4.2"
+     },
+     {
+      "label": "Tipe C",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k4.3"
+     }
+    ],
+    "no": 11
+   },
+   {
+    "title": "Alat Pelindung Diri",
+    "items": [
+     {
+      "label": "Safety Helmet",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.1"
+     },
+     {
+      "label": "Safety Shoes",
+      "std": "1 Set",
+      "opsional": false,
+      "code": "k5.2"
+     },
+     {
+      "label": "Kacamata",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.3"
+     },
+     {
+      "label": "Sarung Tangan",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.4"
+     },
+     {
+      "label": "Masker",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.5"
+     }
+    ],
+    "no": 12
+   }
+  ],
+  "identifikasi": [
+   "Pastikan tidak ada indikasi kebocoran pada Tangki",
+   "Saat Engine On/idle, pastikan Indikator Temperatur di zona Hijau/aman",
+   "Sebelum berangkat pastikan tidak ada abnormality pada kendaraan"
+  ]
+ },
+ {
+  "id": "ud",
+  "label": "UD QUESTER CKE (10 kl)",
+  "body": [
+   {
+    "title": "Depan Kanan",
+    "items": [
+     {
+      "label": "Kondisi Ban No.1 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b1.1"
+     },
+     {
+      "label": "Kondisi Spion",
+      "aksi": "Periksa",
+      "code": "b1.2"
+     },
+     {
+      "label": "Kondisi Dust Indicator Filter Udara",
+      "aksi": "Periksa",
+      "code": "b1.3"
+     },
+     {
+      "label": "Buang Endapan Fuel Filter Bawah/ Strainer",
+      "aksi": "Drain",
+      "code": "b1.4"
+     }
+    ],
+    "no": 1
+   },
+   {
+    "title": "Depan Kendaraaan",
+    "items": [
+     {
+      "label": "Kondisi Kaca (keretakan & kotoran)",
+      "aksi": "Periksa",
+      "code": "b2.1"
+     },
+     {
+      "label": "Kondisi Karet Wiper",
+      "aksi": "Periksa",
+      "code": "b2.2"
+     },
+     {
+      "label": "Jumlah Minyak Kopling",
+      "aksi": "Periksa",
+      "code": "b2.3"
+     },
+     {
+      "label": "Jumlah Air Radiator",
+      "aksi": "Periksa",
+      "code": "b2.4"
+     },
+     {
+      "label": "Jumlah Air Pembersih Kaca",
+      "aksi": "Periksa",
+      "code": "b2.5"
+     },
+     {
+      "label": "Tidak ada Kebocoran Oli Engine/Transimisi & Air Radiator",
+      "aksi": "Periksa",
+      "code": "b2.6"
+     },
+     {
+      "label": "Kondisi Sambungan Knalpot",
+      "aksi": "Periksa",
+      "code": "b2.7"
+     }
+    ],
+    "no": 2
+   },
+   {
+    "title": "Depan Kiri",
+    "items": [
+     {
+      "label": "Kondisi Ban No.2 ( tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b3.1"
+     },
+     {
+      "label": "Kondisi Spion",
+      "aksi": "Periksa",
+      "code": "b3.2"
+     },
+     {
+      "label": "Jumlah Oli Mesin (Angkat Kabin)",
+      "aksi": "Periksa",
+      "code": "b3.3"
+     },
+     {
+      "label": "Jumlah Oli Power Steering",
+      "aksi": "Periksa",
+      "code": "b3.4"
+     },
+     {
+      "label": "Kondisi Battery (jumlah air & kekencangan terminal)",
+      "aksi": "Periksa",
+      "code": "b3.5"
+     },
+     {
+      "label": "Kondisi Ban Cadangan/ No.11 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b3.6"
+     },
+     {
+      "label": "Buang air pada tangki udara",
+      "aksi": "Drain",
+      "code": "b3.7"
+     },
+     {
+      "label": "Buang air pada air dryer",
+      "aksi": "Drain",
+      "code": "b3.8"
+     },
+     {
+      "label": "Kondisi baut Kopel PTO",
+      "aksi": "Periksa",
+      "code": "b3.9"
+     },
+     {
+      "label": "Fungsi Handrail",
+      "aksi": "Di Tes",
+      "code": "b3.10"
+     },
+     {
+      "label": "Tidak ada kebocoran angin pada Interlock",
+      "aksi": "Di Tes",
+      "code": "b3.11"
+     }
+    ],
+    "no": 3
+   },
+   {
+    "title": "Belakang Kiri",
+    "items": [
+     {
+      "label": "Kondisi Ban No. 3 & 4 (tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b4.1"
+     },
+     {
+      "label": "Tidak Ada Kebocoran Oli Gardan",
+      "aksi": "Periksa",
+      "code": "b4.2"
+     }
+    ],
+    "no": 4
+   },
+   {
+    "title": "Belakang Kendaraan",
+    "items": [
+     {
+      "label": "Kondisi bumper & Tangki",
+      "aksi": "Di Tes",
+      "sub": [],
+      "code": "b5.1"
+     }
+    ],
+    "no": 5
+   },
+   {
+    "title": "Belakang Kanan",
+    "items": [
+     {
+      "label": "Kondisi Ban No. 5 & 6 (cek : tekanan,tebal & keretakan, kekencangan mur )",
+      "aksi": "Periksa",
+      "code": "b6.1"
+     }
+    ],
+    "no": 6
+   },
+   {
+    "title": "Kabin",
+    "items": [
+     {
+      "label": "Speeling Pedal Rem & Kopling",
+      "aksi": "Di Tes",
+      "code": "b7.1"
+     },
+     {
+      "label": "Fungsi Rem Parkir",
+      "aksi": "Di Tes",
+      "code": "b7.2"
+     },
+     {
+      "label": "Speeling Kemudi",
+      "aksi": "Di Tes",
+      "code": "b7.3"
+     },
+     {
+      "label": "Fungsi Sabuk Pengaman",
+      "aksi": "Di Tes",
+      "code": "b7.4"
+     },
+     {
+      "label": "Posisi Kaca Spion",
+      "aksi": "Periksa",
+      "code": "b7.5"
+     },
+     {
+      "label": "Fungsi Lampu Indikator (Panel Dashboard)",
+      "aksi": "Periksa",
+      "code": "b7.6"
+     },
+     {
+      "label": "Fungsi Klakson",
+      "aksi": "Di Tes",
+      "code": "b7.7"
+     },
+     {
+      "label": "Fungsi Wiper",
+      "aksi": "Di Tes",
+      "code": "b7.8"
+     },
+     {
+      "label": "Fungsi & Kondisi Lampu-lampu",
+      "aksi": "Di Tes",
+      "sub": [
+       {
+        "label": "Lampu Kota",
+        "aksi": "Di Tes",
+        "code": "b7.9a"
+       },
+       {
+        "label": "Lampu Depan dekat",
+        "aksi": "Di Tes",
+        "code": "b7.9b"
+       },
+       {
+        "label": "Lampu Depan jauh",
+        "aksi": "Di Tes",
+        "code": "b7.9c"
+       },
+       {
+        "label": "Lampu Hazard",
+        "aksi": "Di Tes",
+        "code": "b7.9d"
+       },
+       {
+        "label": "Lampu Sign",
+        "aksi": "Di Tes",
+        "code": "b7.9e"
+       },
+       {
+        "label": "Lampu Rotary",
+        "aksi": "Di Tes",
+        "code": "b7.9f"
+       },
+       {
+        "label": "Lampu Rem",
+        "aksi": "Di Tes",
+        "code": "b7.9g"
+       },
+       {
+        "label": "Lampu Parkir",
+        "aksi": "Di Tes",
+        "code": "b7.9h"
+       },
+       {
+        "label": "Kamera Mundur",
+        "aksi": "Di Tes",
+        "code": "b7.9i"
+       },
+       {
+        "label": "Lampu Tangki",
+        "aksi": "Di Tes",
+        "code": "b7.9j"
+       }
+      ],
+      "code": "b7.9"
+     },
+     {
+      "label": "Kondisi Start Kendaraan",
+      "aksi": "Di Tes",
+      "code": "b7.10"
+     },
+     {
+      "label": "Fungsi Air Conditioner (AC)",
+      "aksi": "Di Tes",
+      "code": "b7.11"
+     }
+    ],
+    "no": 7
+   }
+  ],
+  "kelengkapan": [
+   {
+    "title": "Legalitas",
+    "items": [
+     {
+      "label": "SIM BII Umum",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.1"
+     },
+     {
+      "label": "STNK",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.2"
+     },
+     {
+      "label": "KIR",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.3"
+     },
+     {
+      "label": "Tera tangki",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.4"
+     },
+     {
+      "label": "B3",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k1.5"
+     }
+    ],
+    "no": 8
+   },
+   {
+    "title": "Peralatan",
+    "items": [
+     {
+      "label": "Apar 9 Kg",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.1"
+     },
+     {
+      "label": "Apar 3 Kg",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.2"
+     },
+     {
+      "label": "Ganjal Ban",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.3"
+     },
+     {
+      "label": "Safety Cone",
+      "std": "2 buah",
+      "opsional": false,
+      "code": "k2.4"
+     },
+     {
+      "label": "Dipstick 2m",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.5"
+     },
+     {
+      "label": "Pasta minyak",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.6"
+     },
+     {
+      "label": "Pasta air",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.7"
+     },
+     {
+      "label": "Ember logam",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.8"
+     },
+     {
+      "label": "Flame Trap",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.9"
+     },
+     {
+      "label": "Oil Spiil kit",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k2.10"
+     },
+     {
+      "label": "Pompa Alkon",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k2.11"
+     },
+     {
+      "label": "Flowmeter",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k2.12"
+     }
+    ],
+    "no": 9
+   },
+   {
+    "title": "Selang",
+    "items": [
+     {
+      "label": "Selang 2 Meter ( F - F )",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k3.1"
+     },
+     {
+      "label": "Selang 3 Meter ( F - M )",
+      "std": "4 buah",
+      "opsional": false,
+      "code": "k3.2"
+     },
+     {
+      "label": "Selang Selonsong (F-N/a)",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k3.3"
+     },
+     {
+      "label": "Selang Panjang",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k3.4"
+     }
+    ],
+    "no": 10
+   },
+   {
+    "title": "Camlock",
+    "items": [
+     {
+      "label": "Gravity Coupler 4 to 3",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k4.1"
+     },
+     {
+      "label": "Reducer 3 to 2",
+      "std": "1 buah",
+      "opsional": false,
+      "code": "k4.2"
+     },
+     {
+      "label": "Tipe C",
+      "std": "Opsional",
+      "opsional": true,
+      "code": "k4.3"
+     }
+    ],
+    "no": 11
+   },
+   {
+    "title": "Alat Pelindung Diri",
+    "items": [
+     {
+      "label": "Safety Helmet",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.1"
+     },
+     {
+      "label": "Safety Shoes",
+      "std": "1 Set",
+      "opsional": false,
+      "code": "k5.2"
+     },
+     {
+      "label": "Kacamata",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.3"
+     },
+     {
+      "label": "Sarung Tangan",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.4"
+     },
+     {
+      "label": "Masker",
+      "std": "1 Buah",
+      "opsional": false,
+      "code": "k5.5"
+     }
+    ],
+    "no": 12
+   }
+  ],
+  "identifikasi": [
+   "Pastikan tidak ada indikasi kebocoran pada Tangki",
+   "Saat Engine On/idle, pastikan Indikator Temperatur di zona Hijau/aman",
+   "Sebelum berangkat pastikan tidak ada abnormality pada kendaraan"
+  ]
+ }
+]

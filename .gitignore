@@ -1,0 +1,18 @@
+# Repo ini hanya berisi aplikasi PWA (frontend/) + panduan deploy.
+# Berkas kerja lain di folder induk (screenshot, xlsx, PDF, dokumentasi internal) tidak ikut.
+/*
+!/.gitignore
+!/README.md
+!/frontend/
+!/deploy/
+
+# Umum
+.DS_Store
+node_modules/
+dist/
+dist-ssr/
+*.log
+.env
+.env.*
+!.env.example
+!.env.production.example

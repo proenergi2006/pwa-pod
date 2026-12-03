@@ -1,0 +1,59 @@
+# Contoh nginx untuk PWA "Orca X Delivery". Ganti pod.contoh.co.id, path, dan upstream.
+# HTTPS wajib: kamera, GPS, dan service worker tidak jalan tanpa HTTPS.
+
+server {
+    listen 80;
+    server_name pod.contoh.co.id;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name pod.contoh.co.id;
+
+    ssl_certificate     /etc/letsencrypt/live/pod.contoh.co.id/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/pod.contoh.co.id/privkey.pem;
+
+    root /var/www/pwa-pod/dist;
+    index index.html;
+
+    client_max_body_size 20m;   # unggah foto bukti
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # API & berkas media: diteruskan ke backend OSPOD (Laravel)
+    location /api/ {
+        proxy_pass http://127.0.0.1:8001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    location /storage/ {
+        proxy_pass http://127.0.0.1:8001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Service worker & shell: jangan di-cache lama agar versi baru cepat aktif
+    location = /index.html            { add_header Cache-Control "no-cache"; }
+    location = /sw.js                 { add_header Cache-Control "no-cache"; }
+    location = /registerSW.js         { add_header Cache-Control "no-cache"; }
+    location = /manifest.webmanifest  { add_header Cache-Control "no-cache"; }
+
+    # Berkas ber-hash: cache panjang
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+    location /models/ {
+        add_header Cache-Control "public, max-age=2592000";
+        try_files $uri =404;
+    }
+
+    # SPA fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

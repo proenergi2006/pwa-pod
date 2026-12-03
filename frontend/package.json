@@ -1,0 +1,29 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "bash scripts/make-icons.sh",
+    "p2h:templates": "python3 scripts/make-p2h-templates.py \"../4. P2H_2021_- (1).xlsx\""
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@vladmandic/face-api": "^1.7.15",
+    "axios": "^1.21.0",
+    "idb": "^8.0.4",
+    "leaflet": "^1.9.4",
+    "pinia": "^4.1.0",
+    "signature_pad": "^5.1.4",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "vite": "^8.3.5",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
