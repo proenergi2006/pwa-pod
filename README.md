@@ -6,8 +6,9 @@ Frontend Vue 3 + Vite. Backend: API OSPOD (Laravel, repo terpisah).
 ## Struktur
 
 ```
-frontend/   Aplikasi PWA (Vue 3, Pinia, Vite, vite-plugin-pwa)
-deploy/     Contoh konfigurasi nginx
+frontend/            Aplikasi PWA (Vue 3, Pinia, Vite, vite-plugin-pwa) + Dockerfile
+docker-compose.yml   Menjalankan PWA di Docker
+deploy/              Contoh konfigurasi nginx (tanpa Docker, dan proxy HTTPS di host)
 ```
 
 ## Menjalankan (pengembangan)
@@ -38,6 +39,22 @@ npm run build                                # hasil: frontend/dist
 4. Backend OSPOD: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` = alamat publik (URL foto dibangun dari sini), `TRUSTED_PROXIES` mengikuti nginx.
 
 Proxy Vite hanya berlaku di `dev`/`preview`; di produksi nginx yang meneruskan `/api` dan `/storage`.
+
+## Deploy dengan Docker
+
+Image dua tahap: Node membangun aplikasi, nginx melayani hasilnya dan meneruskan `/api` + `/storage` ke backend OSPOD.
+
+```bash
+cp .env.example .env        # isi BACKEND_URL dan (bila perlu) VITE_*
+docker compose up -d --build
+curl -s http://127.0.0.1:8080/healthz    # => ok
+```
+
+- Container mendengarkan HTTP di `127.0.0.1:${PWA_PORT:-8080}`. **HTTPS diterminasi di luar container** (nginx host/Traefik/Caddy); contoh: `deploy/nginx-host-proxy.conf.example`.
+- `BACKEND_URL` (runtime) menentukan backend OSPOD; ganti lalu `docker compose up -d` tanpa build ulang. Nilai `VITE_*` ditanam saat build, jadi mengubahnya perlu `--build`.
+- Di backend OSPOD, `TRUSTED_PROXIES` harus mencakup alamat container/proxy (jaringan Docker), `APP_URL` = alamat publik PWA, `APP_DEBUG=false`.
+- Perbarui versi: `git pull && docker compose up -d --build`. Service worker membuat HP driver memuat versi baru otomatis.
+- Rollback: tandai image sebelum update (`docker tag pwa-pod:latest pwa-pod:sebelumnya`).
 
 ## Variabel lingkungan (`VITE_*`)
 

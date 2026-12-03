@@ -1,0 +1,25 @@
+# Orca X Delivery (PWA). Jalankan:  docker compose up -d --build
+# Nilai dibaca dari berkas .env di folder ini (salin dari .env.example). HTTPS diterminasi di luar container.
+services:
+  pwa:
+    image: pwa-pod:latest
+    build:
+      context: ./frontend
+      args:   # ditanam saat build; ubah lalu `docker compose up -d --build`
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_ROUTING_PROVIDER: ${VITE_ROUTING_PROVIDER:-}
+        VITE_VALHALLA_URL: ${VITE_VALHALLA_URL:-}
+        VITE_OSRM_URL: ${VITE_OSRM_URL:-}
+        VITE_TRUCK_CLASS: ${VITE_TRUCK_CLASS:-}
+        VITE_GEOFENCE_ENABLED: ${VITE_GEOFENCE_ENABLED:-}
+        VITE_GEOFENCE_RADIUS_M: ${VITE_GEOFENCE_RADIUS_M:-}
+        VITE_P2H_PULANG_SINCE: ${VITE_P2H_PULANG_SINCE:-}
+    environment:
+      # Backend OSPOD. Boleh diganti saat jalan (tanpa build ulang).
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8001}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # agar `host.docker.internal` juga bekerja di Linux
+    ports:
+      # Hanya di loopback: biarkan nginx/Traefik host yang membuka HTTPS ke publik.
+      - "127.0.0.1:${PWA_PORT:-8080}:80"
+    restart: unless-stopped
