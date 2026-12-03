@@ -1,62 +1,87 @@
 # Orca X Delivery (PWA POD Driver)
 
 Aplikasi PWA untuk driver PT Pro Energi: Proof of Delivery (selfie, P2H, foto bukti, tanda tangan, rute, antrean unggah offline).
-Frontend Vue 3 + Vite. Backend: API OSPOD (Laravel, repo terpisah).
+Frontend Vue 3 + Vite. Backend API OSPOD (Laravel 12, PHP 8.2) ada di folder `backend/`.
 
 ## Struktur
 
 ```
 frontend/            Aplikasi PWA (Vue 3, Pinia, Vite, vite-plugin-pwa) + Dockerfile
-docker-compose.yml   Menjalankan PWA di Docker
-deploy/              Contoh konfigurasi nginx (tanpa Docker, dan proxy HTTPS di host)
+backend/             API OSPOD (Laravel 12) + Dockerfile + docker/ (nginx, php.ini, entrypoint)
+docker-compose.yml   PWA + backend + MySQL + migrasi + queue + scheduler
+deploy/              Contoh nginx (tanpa Docker, dan proxy HTTPS di host)
 ```
 
-## Menjalankan (pengembangan)
+## Arsitektur (Docker)
 
-Prasyarat: Node.js 20+ dan backend OSPOD berjalan.
+```
+HP driver ──HTTPS──> nginx host ──> pwa (nginx, :8080 loopback)
+                                      ├─ /            berkas PWA
+                                      └─ /api,/storage ──> web (nginx) ──> app (php-fpm) ──> mysql (pod_db)
+                                                                             └──────────────> SYOP "proenergi" (EKSTERNAL, hanya baca)
+queue (queue:work) · scheduler (schedule:work) · migrate (sekali jalan sebelum app)
+```
+
+Backend memakai **dua database**: `pod_db` (tulis, MySQL dalam compose) dan `proenergi` (SYOP, **hanya baca**, server eksternal; pakai akun yang hanya punya hak `SELECT`).
+
+## Deploy dengan Docker
+
+Prasyarat di server: Docker + Compose v2, nginx/Traefik/Caddy untuk HTTPS, dan akses jaringan ke database SYOP.
 
 ```bash
-cd frontend
+git clone https://github.com/proenergi2006/pwa-pod.git && cd pwa-pod
 cp .env.example .env
-npm ci
+#  isi: APP_URL, APP_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, DB_OPERATIONAL_* (dan TMS_* bila dipakai)
+#  APP_KEY:  echo "base64:$(openssl rand -base64 32)"   (simpan, jangan diganti setelah ada data)
+docker compose up -d --build
+docker compose ps
+curl -s http://127.0.0.1:8080/healthz      # => ok  (PWA)
+docker compose exec pwa wget -qSO- http://web/up 2>&1 | head -n 1   # backend: HTTP/1.1 200 OK
+```
+
+Lalu pasang HTTPS di nginx host: `deploy/nginx-host-proxy.conf.example`.
+
+- `migrate` berjalan sekali dan harus selesai sebelum `app`, `queue`, `scheduler` start (otomatis). Lihat: `docker compose logs migrate`.
+- Log aplikasi ke stderr: `docker compose logs -f app queue`.
+- Foto/dokumen unggahan ada di volume `app_storage`; data MySQL di volume `mysql_data`. **Cadangkan keduanya**:
+  ```bash
+  docker compose exec mysql sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction "$MYSQL_DATABASE"' > pod_db_$(date +%F).sql
+  docker run --rm -v pwa-pod_app_storage:/s -v "$PWD":/b alpine tar czf /b/storage_$(date +%F).tgz -C /s .
+  ```
+  (nama volume diawali nama folder proyek; cek `docker volume ls`.)
+- Perbarui versi: `git pull && docker compose up -d --build`. Migrasi baru berjalan otomatis; service worker membuat HP driver memuat versi baru.
+- Rollback cepat: `docker tag pod-api:latest pod-api:sebelumnya` dan `docker tag pwa-pod:latest pwa-pod:sebelumnya` sebelum update.
+- Nilai `VITE_*` ditanam saat build; mengubahnya perlu `--build`.
+- Integrasi TMS: TMS memanggil `/api/tms/...` lewat domain PWA ini; atur `TMS_API_KEY` dan `TMS_ALLOWED_IPS`.
+
+> Catatan: `TRUSTED_PROXIES=*` dipakai di compose karena backend hanya dijangkau container `pwa`/`web` (tanpa port publik). Jangan membuka port backend ke publik.
+
+## Menjalankan (pengembangan, tanpa Docker)
+
+Prasyarat: Node.js 20+, PHP 8.2 + Composer, MySQL.
+
+```bash
+# backend
+cd backend && cp .env.example .env && composer install && php artisan key:generate && php artisan migrate
+php artisan serve --port=8001
+# frontend
+cd ../frontend && cp .env.example .env && npm ci
 POD_BACKEND=http://127.0.0.1:8001 npm run dev
 ```
 
-Proxy Vite meneruskan `/api` dan `/storage` ke `POD_BACKEND`.
+Proxy Vite meneruskan `/api` dan `/storage` ke `POD_BACKEND` (hanya untuk `dev`/`preview`).
 
-## Build & deploy produksi
+## Deploy PWA saja (tanpa Docker)
 
 ```bash
 cd frontend
 cp .env.production.example .env.production   # sesuaikan nilainya
-npm ci
-npm run build                                # hasil: frontend/dist
+npm ci && npm run build                      # hasil: frontend/dist
 ```
 
-1. Salin isi `frontend/dist` ke server (mis. `/var/www/pwa-pod/dist`).
-2. Pasang nginx memakai `deploy/nginx.conf.example` (ganti domain/sertifikat/upstream).
-3. Pastikan **HTTPS** aktif (kamera, GPS, dan service worker mensyaratkannya).
-4. Backend OSPOD: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` = alamat publik (URL foto dibangun dari sini), `TRUSTED_PROXIES` mengikuti nginx.
+Salin `frontend/dist` ke server dan pasang nginx dengan `deploy/nginx.conf.example`. HTTPS wajib (kamera, GPS, service worker).
 
-Proxy Vite hanya berlaku di `dev`/`preview`; di produksi nginx yang meneruskan `/api` dan `/storage`.
-
-## Deploy dengan Docker
-
-Image dua tahap: Node membangun aplikasi, nginx melayani hasilnya dan meneruskan `/api` + `/storage` ke backend OSPOD.
-
-```bash
-cp .env.example .env        # isi BACKEND_URL dan (bila perlu) VITE_*
-docker compose up -d --build
-curl -s http://127.0.0.1:8080/healthz    # => ok
-```
-
-- Container mendengarkan HTTP di `127.0.0.1:${PWA_PORT:-8080}`. **HTTPS diterminasi di luar container** (nginx host/Traefik/Caddy); contoh: `deploy/nginx-host-proxy.conf.example`.
-- `BACKEND_URL` (runtime) menentukan backend OSPOD; ganti lalu `docker compose up -d` tanpa build ulang. Nilai `VITE_*` ditanam saat build, jadi mengubahnya perlu `--build`.
-- Di backend OSPOD, `TRUSTED_PROXIES` harus mencakup alamat container/proxy (jaringan Docker), `APP_URL` = alamat publik PWA, `APP_DEBUG=false`.
-- Perbarui versi: `git pull && docker compose up -d --build`. Service worker membuat HP driver memuat versi baru otomatis.
-- Rollback: tandai image sebelum update (`docker tag pwa-pod:latest pwa-pod:sebelumnya`).
-
-## Variabel lingkungan (`VITE_*`)
+## Variabel `VITE_*`
 
 Lihat `frontend/.env.example`. Nilai ditanam ke JS saat build, jadi **jangan isi rahasia**.
 Rute truk memakai server demo publik secara default; untuk produksi pasang Valhalla sendiri (`VITE_VALHALLA_URL`).
@@ -65,4 +90,5 @@ Rute truk memakai server demo publik secara default; untuk produksi pasang Valha
 
 - Service worker hanya men-cache shell aplikasi; respons API tidak di-cache. Offline ditangani antrean unggah.
 - Model wajah (`frontend/public/models`, ±6 MB) di-cache saat pertama dipakai.
+- `routes/web.php` memuat closure, sehingga `route:cache` tidak dipakai di container.
 - Repo ini privat. Jangan commit `.env*` berisi nilai nyata.
