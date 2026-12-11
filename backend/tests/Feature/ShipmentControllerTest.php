@@ -53,6 +53,24 @@ class ShipmentControllerTest extends TestCase
         $this->getJson("/api/shipments/{$shipment->id}")->assertNotFound();
     }
 
+    public function test_open_list_hides_untouched_shipments_before_tasks_since(): void
+    {
+        config(['pod.tasks_since' => '2026-01-01']);
+        $driver = $this->createDriver();
+        $this->createShipment($driver, ['syop_id_dsd' => 20001, 'tanggal_loading' => '2021-12-30']);
+        $this->createShipment($driver, ['syop_id_dsd' => 20002, 'tanggal_loading' => '2026-01-01']);
+        // Sudah dimulai lewat OSPOD: tetap tampil walau tanggalnya lama.
+        $started = $this->createShipment($driver, ['syop_id_dsd' => 20003, 'tanggal_loading' => '2021-05-10']);
+        $this->markTracking($started, PodTracking::STATUS_TIBA_CUSTOMER);
+
+        Sanctum::actingAs($driver);
+
+        $ids = collect($this->getJson('/api/shipments?status=open')->assertOk()->json('data'))
+            ->pluck('id_dsd')->sort()->values()->all();
+
+        $this->assertSame([20002, 20003], $ids);
+    }
+
     /**
      * latitude/longitude per titik progress dipakai mobile untuk gambar rute
      * perjalanan di peta (flutter_map) — sebelumnya data ini sudah tersimpan

@@ -14,4 +14,14 @@ return [
     */
     'enforce_evidence' => (bool) env('POD_ENFORCE_EVIDENCE', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Batas awal tugas aktif
+    |--------------------------------------------------------------------------
+    | Format YYYY-MM-DD. Shipment dengan tanggal_loading sebelum tanggal ini dan belum pernah
+    | disentuh lewat OSPOD tidak tampil sebagai tugas aktif (data lama SYOP yang flag
+    | is_loaded/is_delivered-nya tidak pernah di-update). Kosong = tanpa batas.
+    */
+    'tasks_since' => env('POD_TASKS_SINCE'),
+
 ];

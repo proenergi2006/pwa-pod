@@ -53,7 +53,8 @@ class DriverController extends Controller
                     ->orWhere(function ($q2) {
                         $q2->where('is_loaded', false)
                             ->where('is_delivered', false)
-                            ->where('is_cancel', false);
+                            ->where('is_cancel', false)
+                            ->when(config('pod.tasks_since'), fn ($q3, $since) => $q3->whereDate('tanggal_loading', '>=', $since));
                     });
             })
             ->orderByDesc('tanggal_loading')

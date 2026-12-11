@@ -151,7 +151,8 @@ class ShipmentController extends Controller
                     $q->whereHas('tracking')
                         ->orWhere(function ($q2) {
                             $q2->where('is_loaded', false)
-                                ->where('is_delivered', false);
+                                ->where('is_delivered', false)
+                                ->when(config('pod.tasks_since'), fn ($q3, $since) => $q3->whereDate('tanggal_loading', '>=', $since));
                         });
                 });
         }
