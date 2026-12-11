@@ -1,136 +1,113 @@
-# Orca X Delivery: PWA + backend OSPOD + MySQL.
-#   cp .env.example .env   (isi nilai wajib)   lalu   docker compose up -d --build
-# HTTPS diterminasi di luar (nginx host/Traefik/Caddy) ke 127.0.0.1:${PWA_PORT}.
-#
-#   pwa ──/api,/storage──> web (nginx) ──fastcgi──> app (php-fpm) ──> mysql (pod_db)
-#                                                        └────────> SYOP "proenergi" (eksternal, hanya baca)
-#   queue (antrean) · scheduler (jadwal) · migrate (sekali jalan, sebelum app)
+# Pro Energi | Orca X Delivery (OSPOD)
+# Host Nginx -> 127.0.0.1:8161 -> pwa -> web -> app:9000
+# Backend source: bind mount (TMS-style). Composer dependencies auto-managed.
+# MySQL: existing MySQL on Docker host (not a container).
+# DFS: direct NFS mount for Laravel storage/app.
+name: orca-x-delivery
+
+volumes:
+  orca_files_nfs:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=${NFS_ADDR:?isi NFS_ADDR di .env},nfsvers=4.1,rw,hard,timeo=600"
+      # Verify/create this share on DFS before starting the stack.
+      device: ":${NFS_PATH:?isi NFS_PATH di .env}"
 
 x-backend: &backend
-  image: pod-api:latest
+  image: orca-x-delivery-backend:latest
   build:
     context: ./backend
+    dockerfile: Dockerfile
   restart: unless-stopped
-  environment: &backend-env
-    APP_NAME: ${APP_NAME:-Orca X Delivery}
+  env_file:
+    - ./backend/.env
+  environment:
     APP_ENV: production
     APP_DEBUG: "false"
-    APP_KEY: "${APP_KEY:?isi APP_KEY - buat dengan openssl rand -base64 32, awali dengan base64:}"
-    APP_URL: "${APP_URL:?isi APP_URL dengan alamat publik PWA, mis. https://pod.contoh.co.id}"
     APP_TIMEZONE: Asia/Jakarta
-    LOG_CHANNEL: stderr          # terbaca lewat `docker compose logs`
-    LOG_LEVEL: ${LOG_LEVEL:-warning}
-    # pod_db (tulis) = MySQL dalam compose
+    TZ: Asia/Jakarta
+    LOG_CHANNEL: stderr
     DB_CONNECTION: mysql
-    DB_HOST: mysql
+    DB_HOST: host.docker.internal
     DB_PORT: "3306"
-    DB_DATABASE: ${DB_DATABASE:-pod_db}
-    DB_USERNAME: ${DB_USERNAME:-pod}
-    DB_PASSWORD: "${DB_PASSWORD:?isi DB_PASSWORD}"
-    # SYOP "proenergi" (HANYA BACA) = database eksternal. Pakai akun DB yang hanya punya hak SELECT.
-    DB_OPERATIONAL_HOST: "${DB_OPERATIONAL_HOST:?isi DB_OPERATIONAL_HOST (server SYOP)}"
-    DB_OPERATIONAL_PORT: ${DB_OPERATIONAL_PORT:-3306}
-    DB_OPERATIONAL_DATABASE: ${DB_OPERATIONAL_DATABASE:-proenergi}
-    DB_OPERATIONAL_USERNAME: "${DB_OPERATIONAL_USERNAME:?isi DB_OPERATIONAL_USERNAME}"
-    DB_OPERATIONAL_PASSWORD: "${DB_OPERATIONAL_PASSWORD:?isi DB_OPERATIONAL_PASSWORD}"
+    DB_OPERATIONAL_HOST: host.docker.internal
     SESSION_DRIVER: database
     QUEUE_CONNECTION: database
     CACHE_STORE: database
-    FILESYSTEM_DISK: local
-    # Hanya container PWA/web yang menjangkau backend (tanpa port publik), jadi proxy dipercaya.
-    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
-    # Integrasi TMS (kosongkan bila belum dipakai)
-    TMS_API_KEY: ${TMS_API_KEY:-}
-    TMS_API_KEY_PREVIOUS: ${TMS_API_KEY_PREVIOUS:-}
-    TMS_ALLOWED_IPS: ${TMS_ALLOWED_IPS:-}
-    TMS_API_BASE_URL: ${TMS_API_BASE_URL:-}
-    TMS_OSPOD_CONSUMER_API_KEY: ${TMS_OSPOD_CONSUMER_API_KEY:-}
-    SENTRY_LARAVEL_DSN: ${SENTRY_LARAVEL_DSN:-}
+    FILESYSTEM_DISK: public
+    TRUSTED_PROXIES: "*"
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
   volumes:
-    - app_storage:/var/www/html/storage
+    - ./backend:/var/www/html
+    - orca_files_nfs:/var/www/html/storage/app
+  networks:
+    - orca-net
 
 services:
-  mysql:
-    image: mysql:8.4
-    restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-pod_db}
-      MYSQL_USER: ${DB_USERNAME:-pod}
-      MYSQL_PASSWORD: "${DB_PASSWORD:?isi DB_PASSWORD}"
-      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?isi DB_ROOT_PASSWORD}"
-    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
-    volumes:
-      - mysql_data:/var/lib/mysql
+  # App startup checks pending migrations before launching PHP-FPM.
+  app:
+    <<: *backend
+    container_name: orca-x-delivery-backend
+    command: ["php-fpm"]
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
       interval: 10s
       timeout: 5s
       retries: 12
-      start_period: 30s
-
-  # Sekali jalan: migrasi pod_db, harus selesai sebelum app/queue/scheduler.
-  migrate:
-    <<: *backend
-    restart: "no"
-    command: ["php", "artisan", "migrate", "--force"]
-    depends_on:
-      mysql: { condition: service_healthy }
-
-  app:
-    <<: *backend
-    command: ["php-fpm"]
-    depends_on:
-      migrate: { condition: service_completed_successfully }
+      start_period: 20s
 
   queue:
     <<: *backend
+    container_name: orca-x-delivery-queue
     command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600", "--max-jobs=1000"]
     stop_grace_period: 60s
     depends_on:
-      migrate: { condition: service_completed_successfully }
+      app:
+        condition: service_healthy
 
   scheduler:
     <<: *backend
+    container_name: orca-x-delivery-scheduler
     command: ["php", "artisan", "schedule:work"]
     depends_on:
-      migrate: { condition: service_completed_successfully }
+      app:
+        condition: service_healthy
 
+  # Existing developer Nginx config is preserved.
   web:
     image: nginx:1.27-alpine
+    container_name: orca-x-delivery-web
     restart: unless-stopped
     volumes:
       - ./backend/docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - app_storage:/var/www/html/storage:ro
+      - orca_files_nfs:/var/www/html/storage/app:ro
     depends_on:
-      - app
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz >/dev/null || exit 1"]
-      interval: 30s
-      timeout: 3s
-      retries: 3
+      app:
+        condition: service_healthy
+    networks:
+      - orca-net
 
   pwa:
-    image: pwa-pod:latest
+    image: orca-x-delivery-frontend:latest
+    container_name: orca-x-delivery-frontend
     build:
       context: ./frontend
-      args:   # ditanam saat build; ubah lalu `docker compose up -d --build`
-        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
-        VITE_ROUTING_PROVIDER: ${VITE_ROUTING_PROVIDER:-}
-        VITE_VALHALLA_URL: ${VITE_VALHALLA_URL:-}
-        VITE_OSRM_URL: ${VITE_OSRM_URL:-}
-        VITE_TRUCK_CLASS: ${VITE_TRUCK_CLASS:-}
-        VITE_GEOFENCE_ENABLED: ${VITE_GEOFENCE_ENABLED:-}
-        VITE_GEOFENCE_RADIUS_M: ${VITE_GEOFENCE_RADIUS_M:-}
-        VITE_P2H_PULANG_SINCE: ${VITE_P2H_PULANG_SINCE:-}
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+        # Additional VITE_* options use Dockerfile defaults unless configured.
     environment:
-      BACKEND_URL: ${BACKEND_URL:-http://web}
+      BACKEND_URL: http://web
     ports:
-      # Hanya loopback: biarkan nginx/Traefik host yang membuka HTTPS ke publik.
-      - "127.0.0.1:${PWA_PORT:-8080}:80"
+      - "127.0.0.1:8161:80"
     depends_on:
       - web
     restart: unless-stopped
+    networks:
+      - orca-net
 
-volumes:
-  mysql_data:
-  app_storage:
+networks:
+  orca-net:
+    driver: bridge
